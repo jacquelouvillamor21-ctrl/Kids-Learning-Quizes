@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Learning Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌍 Kids Learning Quiz</h1>
+    <p>Learn, Play, and Have Fun!</p>
+</header>
+
+<main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+        <div class="welcome">
+            <h2>Welcome, Young Explorer! 🎉</h2>
+            <p>Test your knowledge and discover something new!</p>
+
+            <input type="text" id="studentName"
+                   placeholder="Enter your name">
+
+            <button onclick="showGrades()">Start Quiz 🚀</button>
+            <button class="secondary" onclick="showLeaderboard()">
+                🏆 View Leaderboard
+            </button>
+        </div>
+    </section>
+
+    <!-- GRADES -->
+    <section id="grades" class="page">
+        <h2>Select Your Grade</h2>
+        <div class="grid">
+            <button onclick="selectGrade(1)">Grade 1</button>
+            <button onclick="selectGrade(2)">Grade 2</button>
+            <button onclick="selectGrade(3)">Grade 3</button>
+            <button onclick="selectGrade(4)">Grade 4</button>
+            <button onclick="selectGrade(5)">Grade 5</button>
+            <button onclick="selectGrade(6)">Grade 6</button>
+        </div>
+        <button class="secondary" onclick="goHome()">⬅ Back to Home</button>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="subjects" class="page">
+        <h2>Select Your Subject</h2>
+        <div class="grid">
+            <button onclick="selectSubject('Science')">🔬 Science</button>
+            <button onclick="selectSubject('Mathematics')">➗ Mathematics</button>
+            <button onclick="selectSubject('English')">📚 English</button>
+            <button onclick="selectSubject('General Knowledge')">🌎 General Knowledge</button>
+        </div>
+        <button class="secondary" onclick="showGradesPage()">⬅ Back to Grades</button>
+    </section>
+
+    <!-- DIFFICULTY -->
+    <section id="difficulty" class="page">
+        <h2>Select Difficulty</h2>
+        <p>Choose how challenging your quiz will be.</p>
+
+        <button onclick="startQuiz('Easy')">😊 Easy</button>
+        <button onclick="startQuiz('Medium')">😎 Medium</button>
+        <button onclick="startQuiz('Hard')">🔥 Hard</button>
+
+        <button class="secondary" onclick="showSubjectsPage()">
+            ⬅ Back to Subjects
+        </button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+        <div class="quiz-info">
+            <p id="studentInfo"></p>
+            <p id="quizDetails"></p>
+            <p>Question: <span id="questionNumber"></span></p>
+            <p>⏰ Time: <span id="timer">30</span>s</p>
+        </div>
+
+        <div class="progress-container">
+            <div id="progress"></div>
+        </div>
+
+        <div id="questionPicture"></div>
+        <h2 id="question">Question here</h2>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question ➡
+        </button>
+
+        <button class="secondary" onclick="goHome()">Exit Quiz</button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="page">
+        <h2>🎉 Quiz Completed!</h2>
+        <h3 id="resultName"></h3>
+        <h1 id="finalScore"></h1>
+        <p id="feedbackResult"></p>
+
+        <button onclick="playAgain()">Play Again 🔄</button>
+        <button class="secondary" onclick="goHome()">Back to Home 🏠</button>
+        <button class="secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard" class="page">
+        <h2>🏆 Top Players</h2>
+        <div id="leaderboardList"></div>
+        <button class="secondary" onclick="goHome()">⬅ Back to Home</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Kids Learning Quiz Game | Keep Learning! 🌟</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
